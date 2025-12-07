@@ -19,7 +19,7 @@ export class EditController {
         return this.editService.convert(file,to)
     }
 
-    @Post('/cut')
+    @Post('/cut'
     @UseInterceptors(FileInterceptor('file'))
     async cut(@UploadedFile() file: Express.Multer.File, @Query('width',ParseIntPipe)width: number, @Query('height',ParseIntPipe)height: number): Promise<any> {
         return this.editService.cut(file,width,height)
